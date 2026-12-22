@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "support-agent",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "-m", "support_agent.dev"],
+      "port": 8000
+    }
+  ]
+}
