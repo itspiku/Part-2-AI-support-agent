@@ -1,0 +1,60 @@
+[project]
+name = "support-agent"
+version = "0.1.0"
+description = "AI support agent for a multi-store SaaS: policy answers, order lookup and human-approved refunds."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "fastapi>=0.168",
+    "uvicorn>=0.58",
+    "httpx>=0.29",
+    "psycopg[binary]>=3.3",
+    "psycopg-pool>=3.3",
+    "pgvector>=0.5",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.4",
+    "pyjwt>=2.15",
+    "stripe>=17.2,<18",
+    "fastembed>=0.10",
+]
+
+[dependency-groups]
+dev = [
+    "pixeltable-pgserver>=0.7.2",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+    "mypy>=2.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/support_agent", "src/standin_store"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["support_agent", "standin_store"]
+mypy_path = "src"
